@@ -22,12 +22,12 @@
       timeline.push(break2Screen, round4Intro);
       for(let i=0;i<4;i++){ timeline.push(makeRound4Trial(i)); }
 
-      // Complete the squared tasks, then take the break before Rounds 1 and 2.
+      // Complete the squared tasks, then run Rounds 1 and 2 with the break between them.
       timeline.push(squaredTransition);
       timeline.push(...getSquaredTimeline());
-      timeline.push(breakScreen);
 
       for(let i=0;i<4;i++){ timeline.push(makeRound1Trial(i)); timeline.push(incorrectFeedback); }
+      timeline.push(breakScreen);
       timeline.push(round2Intro);
       for(let i=0;i<4;i++){ timeline.push(makeRound2Trial(i)); }
       timeline.push(finalScreen);
