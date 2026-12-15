@@ -9,7 +9,7 @@
   <p>Loading reordered v1…</p>
   <script>
     (async function () {
-      const response = await fetch('v1.html' + window.location.search);
+      const response = await fetch('v1.html' + window.location.search, { cache: 'no-store' });
       if (!response.ok) throw new Error('Could not load v1.html');
       let source = await response.text();
       const timelinePattern = /const timeline = \[\];[\s\S]*?jsPsych\.run\(timeline\);/;
