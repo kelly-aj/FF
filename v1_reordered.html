@@ -14,7 +14,7 @@
       let source = await response.text();
       const timelinePattern = /const timeline = \[\];[\s\S]*?jsPsych\.run\(timeline\);/;
       const reorderedTimeline = `const timeline = [];
-      timeline.push(intro1, intro2);
+      timeline.push(intro1);
 
       // Rounds 3 and 4 come first.
       timeline.push(round3Intro);
@@ -25,6 +25,7 @@
       // Complete the squared tasks, then run Rounds 1 and 2 with the break between them.
       timeline.push(squaredTransition);
       timeline.push(...getSquaredTimeline());
+      timeline.push(intro2);
 
       for(let i=0;i<4;i++){ timeline.push(makeRound1Trial(i)); timeline.push(incorrectFeedback); }
       timeline.push(breakScreen);
